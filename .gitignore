@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.spec
+venv/
+.venv/
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/out-*/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+!.env.template
+
+# PyInstaller
+*.manifest
+*.exe
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs
+*.log
+
+# Data
+PropHunterData/
