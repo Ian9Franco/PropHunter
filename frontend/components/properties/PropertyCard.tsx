@@ -37,22 +37,28 @@ export default function PropertyCard({ propiedad }: PropertyCardProps) {
   const [imgError, setImgError] = useState(false)
 
   const hasImage = propiedad.fotos && propiedad.fotos.length > 0 && !imgError
-  const imageSrc = hasImage ? propiedad.fotos[0] : '/images/prop-1.jpg'
   const daysAgo = getDaysAgo(propiedad.fecha_publicacion)
   const isNew = daysAgo === 'Hoy' || daysAgo === 'Ayer'
 
   return (
     <article className="glass rounded-3xl overflow-hidden hover-lift group cursor-pointer">
       {/* Image wrapper */}
-      <div className="relative h-52 overflow-hidden">
-        <Image
-          src={imageSrc}
-          alt={propiedad.titulo || 'Propiedad'}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          onError={() => setImgError(true)}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
+      <div className="relative h-52 overflow-hidden bg-[rgba(162,183,181,0.15)] flex items-center justify-center">
+        {hasImage ? (
+          <Image
+            src={propiedad.fotos[0]}
+            alt={propiedad.titulo || 'Propiedad'}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            onError={() => setImgError(true)}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
+        ) : (
+          <div className="text-center opacity-40">
+            <span className="text-4xl block mb-2">{PORTAL_ICONS[propiedad.portal] || '🏠'}</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#486668]">Sin Foto</span>
+          </div>
+        )}
 
         {/* Top badges */}
         <div className="absolute top-3 left-3 flex gap-2">

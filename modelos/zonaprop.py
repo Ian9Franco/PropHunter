@@ -181,12 +181,20 @@ class ModeloZonaProp(ModeloPortal):
     
     def buscar(self, filtros: FiltrosBusqueda) -> List[Propiedad]:
         url = self._construir_url(filtros)
-        print(f"[ZonaProp] Buscando: {url}")
+        from backend.nucleo.servicios import salida_log
+        salida_log.info(f"[ZonaProp] Solicitando URL: {url}")
         
         resp = cliente.get(url)
         if not resp:
+            salida_log.error(f"[ZonaProp] Falló la conexión (timeout o error de red)")
             return []
         
+        salida_log.info(f"[ZonaProp] STATUS {resp.status_code}")
+        
+        if resp.status_code != 200:
+            salida_log.error(f"[ZonaProp] HTTP Error {resp.status_code}. El portal pudo haber bloqueado la llamada.")
+            return []
+            
         return self._parsear_listado(resp.text)
     
     def detalle(self, url: str) -> Optional[Propiedad]:
